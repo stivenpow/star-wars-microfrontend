@@ -1,0 +1,34 @@
+{
+  "name": "star-wars-microfrontend",
+  "version": "1.0.0",
+  "description": "A micro frontend application that consumes the Star Wars API.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.30.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.2.2",
+    "vite": "^5.4.21"
+  },
+  "keywords": [
+    "react",
+    "star-wars",
+    "micro-frontend",
+    "api"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

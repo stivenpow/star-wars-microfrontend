@@ -1,0 +1,104 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.planets-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+.planets-list h2 {
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+  color: var(--accent, #ffd700);
+}
+
+/* grid */
+.planets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* tarjeta similar a person-card */
+.planet-card {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 18px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent-2, #00d4ff);
+  transition: transform .15s ease, box-shadow .15s ease;
+  color: #e6f7ff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planet-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+}
+
+.planet-card h3 {
+  margin: 0;
+  color: var(--accent-2, #00d4ff);
+  font-size: 1.15rem;
+}
+
+.planet-card h4 {
+  margin: 6px 0 8px;
+  color: var(--accent, #ffd700);
+  font-size: 0.95rem;
+}
+
+/* lista de residentes */
+.planet-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.planet-card li {
+  padding: 6px 8px;
+  margin: 6px 0;
+  border-left: 3px solid rgba(0,0,0,0.15);
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+  color: #eaf6ff;
+  font-size: 0.95rem;
+}
+
+/* paginación coherente */
+.pagination {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent-2, #00d4ff);
+  color: #071133;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #777;
+  cursor: not-allowed;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .planets-grid {
+    grid-template-columns: 1fr;
+  }
+}

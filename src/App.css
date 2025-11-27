@@ -1,0 +1,125 @@
+/* fondo espacial con estrellas */
+:root{
+  --space-1: #05060a;
+  --space-2: #071133;
+  --accent: #ffd700;
+  --accent-2: #00d4ff;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 2%),
+              radial-gradient(circle at 80% 30%, rgba(255,255,255,0.01), transparent 2%),
+              linear-gradient(135deg, var(--space-1) 0%, var(--space-2) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* pseudo-capa de estrellas con parpadeo sutil */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.75) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px);
+  background-size: 200px 200px, 350px 350px, 600px 600px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  animation: twinkle 6s linear infinite;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.10; transform: translateZ(0); }
+  50% { opacity: 0.14; }
+  100% { opacity: 0.10; }
+}
+
+/* contenedor principal por encima de las estrellas */
+.App {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+/* tarjetas comunes visuales (aplicar también a planet-card y detail-card) */
+.person-card, .planet-card, .detail-card {
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  padding: 12px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+/* cabecera estilizada */
+.app-header, .header {
+  z-index: 2;
+  position: relative;
+}
+
+/* títulos */
+h1, h2, h3 {
+  color: var(--accent);
+  text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+
+.header {
+    background: #35424a;
+    color: #ffffff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.pagination button {
+    background: #35424a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.pagination button:hover {
+    background: #e8491d;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin: 0 0 10px;
+}
+
+.card p {
+    margin: 5px 0;
+}
